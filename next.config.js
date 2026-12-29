@@ -5,7 +5,6 @@ const nextConfig = {
   // Vercel optimizations
   basePath: '',
   reactStrictMode: true,
-  swcMinify: true,
   poweredByHeader: false,
   generateEtags: false,
   compress: true,
@@ -48,18 +47,20 @@ const nextConfig = {
       '@heroicons/react',
       'framer-motion',
     ],
-    turbo: {
-      rules: {
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
-      },
-    },
     // Performance optimizations
     optimizeServerReact: true,
-    serverComponentsExternalPackages: ['@prisma/client'],
   },
+
+  turbopack: {
+    rules: {
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js',
+      },
+    },
+  },
+
+  serverExternalPackages: ['@prisma/client'],
 
   webpack: (config, { isServer, dev, webpack }) => {
     if (!isServer) {
