@@ -18,7 +18,7 @@ Add your Bing API key to your `.env.local` file:
 
 ```bash
 # Bing Search API Configuration
-BING_API_KEY=ffa071c950ed46a88eff81fe85836214
+BING_API_KEY=<set-outside-git>
 ```
 
 **Important Security Notes:**
